@@ -18,6 +18,9 @@ jobs:
     - name: Install dependencies
       run: bun install
       working-directory: htmlparser
+    - name: Run typecheck
+      run: bun run typecheck
+      working-directory: htmlparser
     - name: Run tests
       run: bun run test
       working-directory: htmlparser
