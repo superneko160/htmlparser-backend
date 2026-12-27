@@ -8,6 +8,7 @@
         "types": ["@cloudflare/workers-types", "vitest/globals"],
         "jsx": "react-jsx",
         "jsxImportSource": "hono/jsx",
-        "esModuleInterop": true
+        "noEmit": true,
+        "skipLibCheck": true
     }
 }

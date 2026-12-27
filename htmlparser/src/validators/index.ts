@@ -1,13 +1,19 @@
-import type { MiddlewareHandler } from 'hono'
 import { validator } from 'hono/validator'
 import { removeWhitespace } from './../helpers/stringHelpers'
 
 /**
  * フォームに入力されたURLと要素のバリデーション
- * @return {MiddlewareHandler} バリデーション結果
  */
-export function validateParseRequest(): MiddlewareHandler {
+export function validateParseRequest() {
     return validator('form', async (value, c) => {
+        if (typeof value.url !== 'string') {
+            return c.json({ status: 400, error: 'Invalid URL' })
+        }
+
+        if (typeof value.elements !== 'string') {
+            return c.json({ status: 400, error: 'Invalid element names' })
+        }
+
         const url = removeWhitespace(value.url)
         const elements = removeWhitespace(value.elements)
 

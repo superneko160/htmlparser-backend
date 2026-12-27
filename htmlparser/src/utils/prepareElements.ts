@@ -6,14 +6,14 @@ import type { PreparedElementAttributes, FetchDependencies } from './../types'
  * @param {string} elements カンマやプラスで区切られた要素名の文字列
  * @param {string} attrs 取得する属性を指定する文字列
  * @param {FetchDependencies} fetchDeps 依存する fetch 関連の関数オブジェクト
- * @return {PreparedElementAttributes} 要素名の配列、および属性オプションを含むオブジェクト
+ * @return {Promise<PreparedElementAttributes>} 要素名の配列、および属性オプションを含むオブジェクト
  */
 export async function prepareElementAttributes(
     url: string,
     elements: string,
     attrs: string | string[], // 文字列または文字列配列を受け取る
     fetchDeps: FetchDependencies,
-): PreparedElementAttributes {
+): Promise<PreparedElementAttributes> {
     const { fetchUrl, splitString, getAttributeOption } = fetchDeps
     const contents = await fetchUrl(url)
     const tags = splitString(elements, [',', '+'])
