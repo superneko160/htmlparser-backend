@@ -23,11 +23,26 @@ app.get('/', c => {
     return c.html(indexForm)
 })
 
+function normalizeAttrs(
+    rawAttrs: string | File | (string | File)[] | undefined,
+): string | string[] {
+    if (typeof rawAttrs === 'string') {
+        return rawAttrs
+    }
+    if (Array.isArray(rawAttrs)) {
+        return rawAttrs.filter((attr): attr is string => typeof attr === 'string')
+    }
+    return ''
+}
+
 // HTML解析処理
 app.post('/parse', validateParseRequest(), async c => {
     const body = await c.req.parseBody()
     const { url, elements } = body
-    const attrs = body['attrs[]']
+    if (typeof url !== 'string' || typeof elements !== 'string') {
+        return c.json({ status: 400, error: 'Invalid request body' })
+    }
+    const attrs = normalizeAttrs(body['attrs[]'])
 
     try {
         const data = await parseHtmlData(url, elements, attrs, fetchDeps)
@@ -46,7 +61,10 @@ app.post('/parse', validateParseRequest(), async c => {
 app.post('/parse/json', validateParseRequest(), async c => {
     const body = await c.req.parseBody()
     const { url, elements } = body
-    const attrs = body['attrs[]']
+    if (typeof url !== 'string' || typeof elements !== 'string') {
+        return c.json({ status: 400, error: 'Invalid request body' })
+    }
+    const attrs = normalizeAttrs(body['attrs[]'])
 
     try {
         const data = await parseHtmlData(url, elements, attrs, fetchDeps)
@@ -66,7 +84,10 @@ app.post('/parse/json', validateParseRequest(), async c => {
 app.post('/parse/csv', validateParseRequest(), async c => {
     const body = await c.req.parseBody()
     const { url, elements } = body
-    const attrs = body['attrs[]']
+    if (typeof url !== 'string' || typeof elements !== 'string') {
+        return c.json({ status: 400, error: 'Invalid request body' })
+    }
+    const attrs = normalizeAttrs(body['attrs[]'])
 
     try {
         const data = await parseHtmlData(url, elements, attrs, fetchDeps)

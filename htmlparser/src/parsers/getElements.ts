@@ -25,7 +25,10 @@ export function getElementAttributes(
 
         // 指定した要素名の要素を探索
         $(elementName).each((_, element) => {
-            const attrs = (element as cheerio.Element).attribs
+            if (!('attribs' in element)) {
+                return
+            }
+            const attrs = element.attribs
             const elementAttrs: ElementAttributes = {}
 
             // 各属性をチェックして、取得対象の場合のみ追加
